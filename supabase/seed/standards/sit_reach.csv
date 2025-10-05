@@ -1,4 +1,0 @@
-metric,gender,age_min,age_max,level,min_val,max_val
-sit_reach,male,19,29,good,25,35
-sit_reach,female,30,39,excellent,32,45
-sit_reach,any,40,59,average,20,29

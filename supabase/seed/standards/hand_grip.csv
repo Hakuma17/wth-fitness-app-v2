@@ -1,4 +1,0 @@
-metric,gender,age_min,age_max,level,min_val,max_val
-grip,male,19,29,good,35,50
-grip,female,30,39,average,20,30
-grip,any,40,59,low,15,24

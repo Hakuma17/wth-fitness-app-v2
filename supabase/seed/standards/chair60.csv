@@ -1,4 +1,0 @@
-metric,gender,age_min,age_max,level,min_val,max_val
-chair60,male,19,29,good,20,30
-chair60,female,30,39,average,15,24
-chair60,any,40,59,low,10,16

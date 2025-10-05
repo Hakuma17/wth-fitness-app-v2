@@ -1,288 +1,285 @@
-# WTH Fitness App
+# 🏃‍♂️ WTH Fitness App
 
-Weight Training for Health (WTH) Fitness App - แอปพลิเคชันฝึกอบรมและติดตามสมรรถภาพสำหรับผู้สูงอายุ
+A comprehensive fitness assessment system for students, built with Next.js 15, TypeScript, and Supabase.
 
-A comprehensive fitness tracking application built with Next.js, Supabase, and Progressive Web App (PWA) capabilities for managing fitness assessments and health metrics for elderly care and fitness programs.
+## ✨ Key Features
 
-## Features
+### 👥 For Students
+- **Class Registration** with class codes
+- **Email-based Authentication** with automated password delivery
+- **5 Comprehensive Fitness Tests**:
+  - 📊 Body Mass Index (BMI)
+  - 🤸 Sit-and-Reach (Flexibility)
+  - ✊ Hand Grip Strength
+  - 🪑 Chair Stand Test (Lower body strength)
+  - ❤️ Step Test (Cardiovascular fitness)
+- **Progress Tracking** and results dashboard
 
-- 🔐 **Secure Authentication**: Magic link email authentication with domain restrictions
-- 📊 **Fitness Assessment**: Track multiple fitness metrics (BMI, flexibility, grip strength, chair stand, step test)
-- 📱 **Progressive Web App**: Installable app with offline support
-- 📈 **Standards-based Evaluation**: Compare results against age and gender-specific fitness standards
-- 📥 **CSV Export**: Download test results by round or class for analysis
-- 👥 **Multi-role Support**: Different access levels for students, instructors, and TAs
-- 🔒 **Row-Level Security**: Database-level access control with Supabase RLS
+### 👨‍🏫 For Instructors
+- **Class Management** and student oversight
+- **Individual & Class Reports** with detailed analytics
+- **Automated Email System** for password distribution
+- **Student Progress Monitoring** across all tests
 
-## Tech Stack
+### 🔐 For Administrators
+- **System Management** and user administration
+- **Usage Analytics** and reporting
 
-- **Framework**: Next.js 15.5.4 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS v4
-- **Database**: PostgreSQL via Supabase
-- **Authentication**: Supabase Auth (Magic Links)
-- **PWA**: Service Worker + Web Manifest
+## 🛠️ Technology Stack
 
-## Getting Started
+### Frontend
+- **Next.js 15** - React Framework with App Router
+- **TypeScript** - Type-safe JavaScript
+- **Tailwind CSS** - Utility-first CSS Framework
+- **React Hook Form** - Form management
+- **Lucide React** - Icon library
+- **Zod** - Schema validation
 
-### Prerequisites
+### Backend & Database
+- **Supabase** - Backend-as-a-service
+- **PostgreSQL** - Database with Row Level Security
+- **Email Integration** - Automated notifications
 
-- Node.js 18+ or npm/yarn/pnpm/bun
-- A Supabase account and project
+### UI/UX
+- **shadcn/ui** - Modern React components
+- **Custom Gradient Design System** - Beautiful visual interface
+- **Responsive Design** - Mobile-first approach
 
-### Environment Variables
+## 🚀 Quick Start
 
-Create a `.env.local` file in the root directory:
+### 1. Prerequisites
+- Node.js 18+ 
+- npm/yarn/pnpm
+- Supabase account
 
+### 2. Installation
 ```bash
-# Supabase Configuration
-NEXT_PUBLIC_SUPABASE_URL=your-project-url.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-
-# Service role key (for scripts only - DO NOT expose to client)
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-
-# Auth Configuration
-NEXT_PUBLIC_ALLOWED_EMAIL_DOMAIN=your-university.ac.th
-```
-
-See `.env.example` for a template.
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/Hakuma17/wth-fitness-app.git
+git clone <repository-url>
 cd wth-fitness-app
-```
-
-2. Install dependencies:
-```bash
 npm install
-# or
-pnpm install
-# or
-yarn install
 ```
 
-3. Set up your environment variables (see above)
-
-4. Run database migrations in your Supabase project:
-   - Navigate to the SQL Editor in your Supabase dashboard
-   - Run each migration file in `supabase/migrations/` in order (001 through 007)
-
-5. Import fitness standards data:
-```bash
-npm run import:standards
+### 3. Environment Setup
+Create `.env.local`:
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 ```
 
-### Development
+### 4. Database Setup
+1. Create a new Supabase project
+2. Run `supabase/demo-install.sql` in the SQL Editor
+3. Configure authentication providers as needed
 
-Run the development server:
-
+### 5. Development
 ```bash
 npm run dev
 ```
+Open [http://localhost:3000](http://localhost:3000)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser.
+## 📁 Project Structure
 
-### Building for Production
+```
+├── app/                          # Next.js App Router
+│   ├── admin/                    # Admin dashboard
+│   ├── api/                      # API routes
+│   ├── auth/                     # Authentication
+│   ├── instructor/               # Instructor portal
+│   ├── student/                  # Student portal
+│   │   ├── dashboard/            # Student dashboard  
+│   │   ├── join/                 # Class registration
+│   │   └── login/                # Student login
+│   └── tests/                    # Fitness tests
+│       ├── bmi/                  # BMI calculator
+│       ├── sit-and-reach-new/    # Flexibility test
+│       ├── hand-grip-new/        # Grip strength test
+│       ├── chair-stand-new/      # Lower body strength
+│       └── step-test-new/        # Cardiovascular test
+├── components/                   # React components
+├── lib/                          # Utilities & configurations
+├── supabase/                     # Database schemas
+└── i18n/                         # Internationalization
+```
 
+## 🎨 Design Features
+
+- **Modern Gradient UI** - Beautiful color schemes for each test
+- **Responsive Design** - Works on all device sizes  
+- **Loading States** - Smooth user experience
+- **Success Animations** - Engaging feedback
+- **Error Handling** - User-friendly error messages
+- **Bilingual Support** - Thai/English interface
+
+## 🔒 Security Features
+
+- **Row Level Security** in Supabase
+- **Email-based Authentication** 
+- **Session Management**
+- **Input Validation** with Zod schemas
+- **Role-based Access Control**
+
+## 📊 Database Schema
+
+### Core Tables
+- **students** - Student information and credentials
+- **test_results** - Fitness test results and assessments
+- **class_sections** - Class management
+- **admins** - System administrators
+
+### Supported Tests
+| Test Type | Measures | Output |
+|-----------|----------|--------|
+| `bmi` | Body composition | BMI value & category |
+| `sit-reach` | Flexibility | Distance in cm |
+| `hand-grip` | Upper body strength | Force in kg |
+| `chair-stand` | Lower body endurance | Repetitions |
+| `step-test` | Cardiovascular fitness | Heart rate recovery |
+
+## 📋 Available Scripts
+
+- `npm run dev` — Start development server
+- `npm run build` — Build for production
+- `npm run start` — Start production server
+- `npm run lint` — Run ESLint
+- `npm run format` — Run Prettier
+- `npm run typecheck` — TypeScript checking
+- `npm run test` — Unit tests (Vitest)
+- `npm run e2e` — E2E tests (Playwright)
+
+## 🚀 Deployment
+
+### Vercel (Recommended)
 ```bash
 npm run build
-npm run start
+vercel --prod
 ```
 
-### Linting
+### Manual Deployment
+```bash
+npm run build
+npm start
+```
+
+## 📝 Usage Guide
+
+### For Instructors
+1. Login at `/instructor/login`
+2. Create new classes
+3. Share class codes with students
+4. Monitor student progress and generate reports
+
+### For Students  
+1. Register with class code at `/student/join/[classCode]`
+2. Check email for login password
+3. Login at `/student/login` 
+4. Complete all 5 fitness assessments
+5. View results in dashboard
+
+## 🧪 Testing
 
 ```bash
-npm run lint
+# Run unit tests
+npm run test
+
+# Run E2E tests  
+npm run e2e
+
+# Type checking
+npm run typecheck
 ```
 
-## PWA Features
+## 🤝 Contributing
 
-The app includes Progressive Web App capabilities:
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
 
-- **Installable**: Users can install the app on their devices
-- **Offline Support**: Service worker provides basic offline functionality
-- **App-like Experience**: Standalone display mode with custom theme colors
+## 📄 License
 
-To test PWA features:
-1. Build and run in production mode
-2. Open DevTools → Application tab
-3. Check "Manifest" and "Service Workers" sections
-4. Use Lighthouse to audit PWA compliance
+This project is licensed under the MIT License.
 
-## Authentication
+## 🎯 Key Highlights
 
-The app uses Supabase Auth with magic link authentication:
+### 💎 Beautiful User Experience
+- Modern gradient backgrounds
+- Smooth animations and transitions
+- Intuitive navigation
+- Mobile-optimized interface
 
-- Users log in by entering their email
-- A magic link is sent to their email
-- Email domain can be restricted via `NEXT_PUBLIC_ALLOWED_EMAIL_DOMAIN`
-- Sessions are managed automatically by Supabase
+### 🔐 Secure & Reliable
+- Email-based authentication system
+- Automatic password generation
+- Secure session management
+- Database-level security policies
 
-### Email Domain Restriction
+### 📊 Comprehensive Assessment
+- 5 scientifically-based fitness tests
+- Real-time calculations and feedback
+- Progress tracking over time
+- Detailed performance analytics
 
-To restrict authentication to specific email domains (e.g., university emails):
+### 🌐 Internationalization
+- Bilingual interface (Thai/English)
+- Localized content and instructions
+- Cultural considerations in design
 
-1. Set `NEXT_PUBLIC_ALLOWED_EMAIL_DOMAIN=your-domain.edu` in your environment
-2. Only emails from `@your-domain.edu` will be accepted
-3. Users see a helpful error message if they use the wrong domain
+## 👥 Development Team
 
-## Data Export
+- **Frontend** - Next.js, TypeScript, Tailwind CSS
+- **Backend** - Supabase, PostgreSQL  
+- **Design** - Modern gradient system
+- **Integration** - Email automation & PDF reports
 
-Export test results as CSV files:
+## 📞 Support
 
-### By Round ID
-```
-GET /api/export?round_id=<uuid>
-```
-
-### By Class ID
-```
-GET /api/export?class_id=<uuid>
-```
-
-The exported CSV includes:
-- Student information (code, name, gender, date of birth)
-- Test round details (label, date)
-- Measurements (height, weight, calculated BMI)
-- Fitness test results (sit & reach, grip strength, chair stand, 3-min step)
-- Notes
-
-## Fitness Standards
-
-The app uses age and gender-specific fitness standards stored in the database.
-
-### Metrics Tracked
-
-1. **BMI** (Body Mass Index): kg/m²
-2. **Sit & Reach**: Flexibility test in cm
-3. **Hand Grip**: Grip strength in kg
-4. **Chair Stand (60s)**: Number of stands in 60 seconds
-5. **3-Minute Step Test**: Number of steps completed
-
-### Performance Levels
-
-- Excellent
-- Good
-- Average
-- Low
-- Very Low
-
-### Managing Standards
-
-Standards are imported from CSV files in `supabase/seed/standards/`:
-
-```bash
-npm run import:standards
-```
-
-This operation is idempotent - you can run it multiple times safely. See `supabase/seed/standards/README.md` for detailed documentation on the CSV format and import process.
-
-## Database Schema
-
-The app uses PostgreSQL with Row-Level Security (RLS) policies:
-
-### Tables
-
-- **users**: User profiles (students, instructors, TAs)
-- **classes**: Training classes
-- **enrollments**: Student enrollments in classes
-- **test_rounds**: Testing rounds within classes
-- **test_results**: Individual test results
-- **standards**: Fitness standards for evaluation
-
-### RLS Policies
-
-- Students can view/edit only their own results
-- Instructors can view/edit results for their classes
-- Standards are readable by all authenticated users
-- See `supabase/migrations/006_rls.sql` for complete policy definitions
-
-## Project Structure
-
-```
-wth-fitness-app/
-├── app/                      # Next.js App Router
-│   ├── (auth)/              # Auth-related pages
-│   │   └── login/           # Login page
-│   ├── (dashboard)/         # Protected dashboard routes
-│   │   ├── instructor/      # Instructor-specific pages
-│   │   └── student/         # Student-specific pages
-│   ├── api/                 # API routes
-│   │   ├── export/          # CSV export endpoint
-│   │   └── results/         # Test results CRUD
-│   ├── layout.tsx           # Root layout with PWA metadata
-│   └── page.tsx             # Home page
-├── components/              # React components
-│   ├── forms/              # Form components
-│   └── RegisterSW.tsx      # Service worker registration
-├── lib/                     # Utility libraries
-│   ├── csv.ts              # CSV generation utilities
-│   ├── standards.ts        # Standards calculation utilities
-│   └── supabase/           # Supabase client helpers
-│       ├── client.ts       # Client-side helper
-│       └── server.ts       # Server-side helper
-├── public/                  # Static assets
-│   ├── manifest.webmanifest # PWA manifest
-│   └── service-worker.js   # Service worker
-├── scripts/                 # Utility scripts
-│   └── import-standards.ts # Standards import script
-└── supabase/               # Supabase configuration
-    ├── migrations/         # Database migrations
-    └── seed/              # Seed data
-        └── standards/     # Fitness standards CSVs
-```
-
-## API Reference
-
-### POST /api/results
-
-Create or update test results for a user.
-
-**Body:**
-```json
-{
-  "round_id": "uuid",
-  "height_cm": 170.5,
-  "weight_kg": 65.2,
-  "sit_reach_cm": 25.0,
-  "grip_kg": 35.0,
-  "chair60_count": 20,
-  "step3min_count": 85,
-  "notes": "Optional notes"
-}
-```
-
-### GET /api/export
-
-Export test results as CSV.
-
-**Query Parameters:**
-- `round_id` (optional): UUID of specific test round
-- `class_id` (optional): UUID of class (exports all rounds in class)
-
-At least one parameter is required.
-
-**Response:** CSV file download
-
-## Contributing
-
-This project is part of a university fitness program. For contributions or questions, please contact the project maintainers.
-
-## License
-
-This project is private and proprietary.
-
-## Support
-
-For issues or questions:
-1. Check existing GitHub issues
-2. Create a new issue with detailed description
-3. Contact the development team
+For questions or support:
+- Create an issue on GitHub
+- Contact the development team
 
 ---
 
-Built with ❤️ for health and fitness education
+🎯 **WTH Fitness App** - Modern, beautiful, and user-friendly fitness assessment system
+
+*Built with ❤️ using Next.js 15, TypeScript, and Supabase*
+
+## Deploy
+### Vercel
+1) Import repo on Vercel
+2) Set env vars: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+3) Build Command: `pnpm build` — Output: default
+4) Ensure `app/api/report/*` runs on Node runtime (already set)
+
+### Supabase
+1) Create project
+2) Execute SQL files (`schema.sql`, `policies.sql`, `seed.sql`) in SQL Editor
+3) Storage: create a bucket `attachments` (public)
+4) Auth: enable Email OTP/Magic Link
+
+## PDF Reports
+- Individual: `GET /api/report/individual?name=Student`
+- Class: `GET /api/report/class?class=WTH+1/2568+A`
+
+## Notes on Standards
+The provided standards are placeholders for demo. Replace with the official 2019 Thai Department of Physical Education tables by updating:
+- `domain/standards.ts`
+- Re-run `pnpm seed`
+
+## Project Structure
+- `app/` — App Router routes/pages and API handlers
+- `components/` — UI and app widgets
+- `domain/` — business logic and standards config
+- `lib/` — clients and validation
+- `supabase/` — SQL schema, policies, and seed
+- `templates/pdf/` — PDF React components
+
+## QA Checklist
+- [ ] TypeScript passes `pnpm typecheck`
+- [ ] Lint/format passes `pnpm lint` and `pnpm format`
+- [ ] Unit tests pass `pnpm test`
+- [ ] e2e happy paths pass `pnpm dev` then `pnpm e2e`
+- [ ] Env vars set on Vercel
+- [ ] RLS policies validated with student/instructor/admin users
+

@@ -1,0 +1,32 @@
+{
+  "app": {
+    "title": "WTH ฟิตเนสแอป",
+    "subtitle": "วิชาเวทเทรนนิงเพื่อสุขภาพ",
+    "student": "นักศึกษา",
+    "instructor": "อาจารย์",
+    "get_started": "เริ่มต้น",
+    "dashboard": "แดชบอร์ด",
+    "tests": "แบบทดสอบ",
+    "settings": "ตั้งค่า",
+    "language": "ภาษา",
+    "theme": "ธีม",
+    "light": "สว่าง",
+    "dark": "มืด"
+  },
+  "auth": {
+    "sign_in": "เข้าสู่ระบบ",
+    "email": "อีเมล",
+    "send_otp": "ส่งรหัส OTP",
+    "verify_otp": "ยืนยัน OTP",
+    "logout": "ออกจากระบบ"
+  },
+  "bmi": {
+    "title": "ค่าดัชนีมวลกาย (BMI)",
+    "height_cm": "ส่วนสูง (ซม.)",
+    "weight_kg": "น้ำหนัก (กก.)",
+    "calculate": "คำนวณ",
+    "value": "ค่า BMI",
+    "status": "สถานะ"
+  }
+}
+

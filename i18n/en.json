@@ -1,0 +1,32 @@
+{
+  "app": {
+    "title": "WTH Fitness App",
+    "subtitle": "Weight Training for Health",
+    "student": "Student",
+    "instructor": "Instructor",
+    "get_started": "Get Started",
+    "dashboard": "Dashboard",
+    "tests": "Tests",
+    "settings": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "auth": {
+    "sign_in": "Sign in",
+    "email": "Email",
+    "send_otp": "Send OTP",
+    "verify_otp": "Verify OTP",
+    "logout": "Logout"
+  },
+  "bmi": {
+    "title": "Body Mass Index (BMI)",
+    "height_cm": "Height (cm)",
+    "weight_kg": "Weight (kg)",
+    "calculate": "Calculate",
+    "value": "BMI Value",
+    "status": "Status"
+  }
+}
+

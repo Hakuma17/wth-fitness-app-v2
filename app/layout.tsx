@@ -1,33 +1,28 @@
-// app/layout.tsx
-import type { Metadata } from "next";
-import "./globals.css";
-import RegisterSW from "@/components/RegisterSW";
+import './globals.css'
+import type { Metadata } from 'next'
+import { Kanit } from 'next/font/google'
+import { ThemeProvider } from 'next-themes'
+import { Toaster } from 'sonner'
+import { cn } from '@/lib/cn'
+import { Header } from '@/components/app/header'
+
+const kanit = Kanit({ subsets: ['latin', 'thai'], weight: ['300', '400', '600'], variable: '--font-kanit' })
 
 export const metadata: Metadata = {
-  title: {
-    default: "WTH Fitness App",
-    template: "%s | WTH Fitness App"
-  },
-  description: "Weight Training for Health - แอปพลิเคชันฝึกอบรมและติดตามสมรรถภาพสำหรับผู้สูงอายุ",
-  manifest: "/manifest.webmanifest",
-  themeColor: "#000000",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "default",
-    title: "WTH Fitness"
-  },
-  formatDetection: {
-    telephone: false
-  }
-};
+  title: 'WTH Fitness App',
+  description: 'Weight Training for Health — Fitness testing and reporting',
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th">
-      <body className="min-h-screen bg-gray-50 text-gray-900 antialiased">
-        <RegisterSW />
-        {children}
+    <html lang="th" suppressHydrationWarning>
+      <body className={cn(kanit.variable, 'min-h-dvh')}>        
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <Header />
+          <main className="container py-4">{children}</main>
+          <Toaster richColors position="top-center" />
+        </ThemeProvider>
       </body>
     </html>
-  );
+  )
 }

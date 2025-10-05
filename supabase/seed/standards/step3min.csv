@@ -1,4 +1,0 @@
-metric,gender,age_min,age_max,level,min_val,max_val
-step3min,male,19,29,good,80,110
-step3min,female,30,39,average,70,95
-step3min,any,40,59,low,60,79
