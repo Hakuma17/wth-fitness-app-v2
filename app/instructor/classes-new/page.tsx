@@ -178,29 +178,42 @@ export default function InstructorClassesPage() {
   const exportToCSV = () => {
     if (!selectedClass) return
     
-    const headers = ['เลขที่', 'รหัสนักศึกษา', 'ชื่อ-นามสกุล', 'ความคืบหน้า', 'BMI', 'นั่งเอื้อม', 'แรงมือ', 'ลุกนั่ง', 'ทดสอบหัวใจ']
+    const headers = [
+      'เลขที่',
+      'รหัสนักศึกษา', 
+      'ชื่อ-นามสกุล',
+      'ความคืบหน้า',
+      'BMI',
+      'นั่งก้มตัวไปข้างหน้า',
+      'แรงบีบมือ',
+      'ลุกนั่งจากเก้าอี้', 
+      'ทดสอบการเต้นของหัวใจ'
+    ]
     
     const csvData = filteredStudents.map(student => {
       const progress = getStudentTestProgress(student.id)
       const testStatus = ['bmi', 'sit-reach', 'hand-grip', 'chair-stand', 'step-test'].map(testType => {
         const test = progress.tests.find(t => t.test_type === testType)
-        return test?.completed ? 'เสร็จ' : 'ยังไม่เสร็จ'
+        return test?.completed ? 'เสร็จสิ้น' : 'ยังไม่เสร็จ'
       })
       
       return [
         student.student_number,
         student.student_id,
         `${student.first_name} ${student.last_name}`,
-        `${progress.completed}/${progress.total}`,
+        `${progress.completed}/${progress.total} (${Math.round((progress.completed/progress.total)*100)}%)`,
         ...testStatus
       ]
     })
 
+    // ใช้ utility function ที่รองรับภาษาไทย
     const csvContent = [headers, ...csvData]
       .map(row => row.map(cell => `"${cell}"`).join(','))
       .join('\n')
 
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+    // เพิ่ม BOM (Byte Order Mark) สำหรับ UTF-8 เพื่อให้ Excel อ่านภาษาไทยได้
+    const BOM = '\uFEFF'
+    const blob = new Blob([BOM + csvContent], { type: 'text/csv;charset=utf-8;' })
     const link = document.createElement('a')
     const url = URL.createObjectURL(blob)
     link.setAttribute('href', url)
@@ -209,6 +222,7 @@ export default function InstructorClassesPage() {
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
+    URL.revokeObjectURL(url)
   }
 
   if (loading) {

@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { supabaseBrowser } from '@/lib/supabase'
+import { exportFitnessResultsToCSV } from '@/lib/csv-export'
 import { toast } from 'sonner'
 
 interface Student {
@@ -103,34 +104,15 @@ export default function InstructorClassesPage() {
   }
 
   const exportToCSV = () => {
-    const headers = ['รหัสนักศึกษา', 'ชื่อ-นามสกุล', 'เลขที่', 'BMI', 'นั่งก้ม', 'บีบมือ', 'ยืนนั่ง', 'ก้าวขึ้นลง', 'ความคืบหน้า']
-    const rows = students.map(student => {
-      const results = testResults[student.id] || []
-      const tests = ['bmi', 'sit-reach', 'hand-grip', 'chair-stand', 'step-test']
-      const testStatus = tests.map(testType => {
-        const result = results.find(r => r.test_type === testType)
-        return result?.completed ? 'เสร็จ' : 'ยังไม่เสร็จ'
-      })
-      const stats = getCompletionStats(student.id)
-      
-      return [
-        student.student_id,
-        `${student.first_name} ${student.last_name}`,
-        student.student_number.toString(),
-        ...testStatus,
-        `${stats.completed}/${stats.total} (${stats.percentage}%)`
-      ]
-    })
-
-    const csvContent = [headers, ...rows]
-      .map(row => row.map(cell => `"${cell}"`).join(','))
-      .join('\n')
-
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(blob)
-    link.download = `fitness-report-${selectedSection}-${selectedSemester}-${selectedYear}.csv`
-    link.click()
+    exportFitnessResultsToCSV(
+      students,
+      testResults,
+      {
+        section: selectedSection,
+        semester: selectedSemester,
+        year: selectedYear
+      }
+    )
   }
 
   if (loading) {

@@ -2,7 +2,7 @@ import { cn } from '@/lib/cn'
 import * as React from 'react'
 
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('card p-4', className)} {...props} />
+  return <div className={cn('card p-4 transition-shadow duration-200 hover:shadow-md', className)} {...props} />
 }
 
 export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {

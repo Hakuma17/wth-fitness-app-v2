@@ -13,10 +13,17 @@
 }
 
 html, body, #__next { height: 100%; }
-body { @apply bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50; }
+body { @apply bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 antialiased; }
 
-.card { @apply bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm; }
+/* Smooth fonts and better selection */
+* { @apply selection:bg-primary-200 selection:text-neutral-900; }
+
+/* Link and focus styles */
+a { @apply text-primary-600 hover:text-primary-700 underline-offset-4 hover:underline; }
+:focus-visible { @apply outline-none ring-2 ring-primary-400/60 ring-offset-2 ring-offset-white dark:ring-offset-neutral-900; }
+
+.card { @apply bg-white/90 dark:bg-neutral-800/90 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm backdrop-blur; }
 .btn { @apply inline-flex items-center justify-center px-4 py-2 rounded-md font-medium transition-colors; }
-.btn-primary { @apply bg-primary-500 text-white hover:bg-primary-600; }
-.btn-outline { @apply border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800; }
+.btn-primary { @apply bg-primary-500 text-white hover:bg-primary-600 focus-visible:ring-2 focus-visible:ring-primary-400/60; }
+.btn-outline { @apply border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus-visible:ring-2 focus-visible:ring-primary-400/60; }
 

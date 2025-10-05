@@ -19,7 +19,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={cn(kanit.variable, 'min-h-dvh')}>        
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Header />
-          <main className="container py-4">{children}</main>
+          <div className="relative">
+            <div className="pointer-events-none absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(50%_50%_at_50%_0%,black,transparent)]">
+              <div className="mx-auto h-40 w-full max-w-5xl bg-gradient-to-b from-primary-200/40 to-transparent dark:from-primary-600/10" />
+            </div>
+            <main className="container py-6 md:py-8">{children}</main>
+          </div>
           <Toaster richColors position="top-center" />
         </ThemeProvider>
       </body>
