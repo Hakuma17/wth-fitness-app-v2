@@ -29,24 +29,56 @@ export default function StudentLoginPage() {
     try {
       const supabase = createClient()
       
-      // ตรวจสอบข้อมูลนักศึกษา
+      // Debug: ตรวจสอบข้อมูลที่ใส่
+      console.log('Login attempt:', {
+        studentId: formData.studentId,
+        passwordCode: formData.passwordCode.toUpperCase()
+      })
+      
+      // ตรวจสอบว่ามีข้อมูลนักศึกษาไหม
+      const { data: studentCheck, error: checkError } = await supabase
+        .from('students')
+        .select('student_id, password_code, is_active, first_name, last_name')
+        .eq('student_id', formData.studentId)
+        .single()
+      
+      console.log('Student check result:', studentCheck, checkError)
+      
+      if (checkError || !studentCheck) {
+        setError('ไม่พบรหัสนักศึกษานี้ในระบบ')
+        setLoading(false)
+        return
+      }
+      
+      if (!studentCheck.is_active) {
+        setError('บัญชีของคุณถูกระงับ กรุณาติดต่อเจ้าหน้าที่')
+        setLoading(false)
+        return
+      }
+      
+      if (studentCheck.password_code !== formData.passwordCode.toUpperCase()) {
+        setError(`รหัสผ่านไม่ถูกต้อง (คาดหวัง: ${studentCheck.password_code})`)
+        setLoading(false)
+        return
+      }
+      
+      // ดึงข้อมูลเต็ม
       const { data: student, error: loginError } = await supabase
         .from('students')
         .select('*')
         .eq('student_id', formData.studentId)
-        .eq('password_code', formData.passwordCode.toUpperCase())
-        .eq('is_active', true)
         .single()
 
       if (loginError || !student) {
-        setError('รหัสนักศึกษาหรือรหัสผ่านไม่ถูกต้อง')
+        setError('เกิดข้อผิดพลาดในการดึงข้อมูลนักศึกษา')
         setLoading(false)
         return
       }
 
       // บันทึก session
       localStorage.setItem('studentSession', JSON.stringify({
-        studentId: student.id,
+        studentId: student.student_id, // ใช้ student_id (string) แทน id (UUID)
+        studentUUID: student.id, // เก็บ UUID ไว้ใช้กับ database operations
         studentCode: student.student_id,
         name: `${student.first_name} ${student.last_name}`,
         classCode: student.class_code,

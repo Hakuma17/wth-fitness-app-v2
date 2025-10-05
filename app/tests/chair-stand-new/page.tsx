@@ -70,22 +70,16 @@ export default function ChairStandPage() {
       const supabase = createClient()
       const level = getEnduranceLevel(reps)
       
-      // ดึงข้อมูล student เพื่อใช้ student.id (UUID)
-      const { data: student, error: studentError } = await supabase
-        .from('students')
-        .select('id')
-        .eq('student_id', studentSession.studentId)
-        .single()
-      
-      if (studentError || !student) {
-        throw new Error('ไม่พบข้อมูลนักเรียน')
+      // ใช้ studentUUID จาก session แทน
+      if (!studentSession.studentUUID) {
+        throw new Error('ไม่พบข้อมูล UUID ของนักเรียน')
       }
       
       // บันทึกผลการทดสอบ
       const { error } = await supabase
         .from('test_results')
         .upsert([{
-          student_id: student.id,
+          student_id: studentSession.studentUUID,
           test_type: 'chair-stand',
           completed: true,
           score: reps,
