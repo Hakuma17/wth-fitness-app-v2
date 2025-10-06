@@ -13,7 +13,7 @@ export const sendEmail = async (emailData: EmailData): Promise<boolean> => {
   console.log('To:', emailData.to)
   console.log('Subject:', emailData.subject)
   console.log('Content:', emailData.html)
-  
+
   // In production, you would implement actual email sending here
   // Example with SendGrid:
   // const response = await fetch('/api/send-email', {
@@ -22,7 +22,7 @@ export const sendEmail = async (emailData: EmailData): Promise<boolean> => {
   //   body: JSON.stringify(emailData)
   // })
   // return response.ok
-  
+
   return true // Always return true for demo
 }
 
@@ -30,7 +30,7 @@ export const generatePasswordResetEmail = (
   studentName: string,
   studentId: string,
   passwordCode: string,
-  className: string
+  className: string,
 ): string => {
   return `
     <!DOCTYPE html>
